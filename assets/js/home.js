@@ -4,7 +4,7 @@
 // كل الأوقات تُحسب في المتصفح؛ لا يُكتب أي وقت أو تاريخ أو طقس يدويًا.
 import { h, $, clear, oicon, topNav, store, toast, copyText, registerSW, footer } from './core.js';
 import {
-  PRAYERS, getSettings, timesForPlace, fmtTime, weather, searchCity, locateMe,
+  PRAYERS, getSettings, timesForPlace, isZmalet, methodById, fmtTime, weather, searchCity, locateMe,
   METHODS, methodForCountry, DEFAULT_IQAMA, DEFAULT_PLACE,
 } from './prayer.js';
 import { todayParts, nextEvent as nextOccasion } from './hijri.js';
@@ -206,6 +206,8 @@ for (const p of PRAYERS) {
   cards[p.k] = { root, t, iq, badge };
   $('#prayers').append(root);
 }
+const timesSrc = h('p', { class: 'times-src' });
+$('#prayers').after(timesSrc);
 
 // Hadith of the day
 const daily = $('#daily');
@@ -316,6 +318,9 @@ function renderCards() {
     const m = S.iqama[p.k];
     c.iq.textContent = p.k === 'sunrise' ? 'شروق الشمس' : m ? `الإقامة ${fmtT(new Date(T.today[p.k].getTime() + m * MIN))}` : '';
   }
+  timesSrc.textContent = T.source === 'zmalet'
+    ? 'المواقيت الرسمية المحلية لزمالة الأمير عبد القادر (نفس جدول تطبيق سبيل)'
+    : `مواقيت محسوبة: ${methodById(S.method).name}${S.hanafi ? '، العصر على المذهب الحنفي' : ''}`;
 }
 
 function renderContext(parts, now) {
@@ -657,6 +662,7 @@ function openSettings() {
       toggle('إظهار الثواني', S.showSec, (v) => save('showSec', v)),
       sel('الأرقام', S.digits, [['latn', 'غربية 0123'], ['arab', 'عربية ٠١٢٣']], (v) => save('digits', v))),
     h('section', { class: 'set-group' }, h('h3', {}, 'مواقيت الصلاة'),
+      isZmalet(S.place) ? h('p', { class: 'muted small' }, 'في زمالة الأمير عبد القادر نعرض الجدول الرسمي المحلي، فطريقة الحساب ومذهب العصر لا يؤثران هنا. يُستعملان للمدن الأخرى.') : null,
       sel('طريقة الحساب', S.method, METHODS.map((m) => [m.id, m.name]), (v) => { store.set('methodChosen', true); save('method', v); }),
       sel('صلاة العصر', S.hanafi ? 'hanafi' : 'std', [['std', 'الجمهور (المالكي والشافعي والحنبلي)'], ['hanafi', 'الحنفي']], (v) => save('hanafi', v === 'hanafi')),
       h('p', { class: 'muted small' }, 'الإقامة في مسجدك (دقائق بعد الأذان):'),

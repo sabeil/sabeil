@@ -1,6 +1,7 @@
 // Prayer times, computed on the device: the same method as the Sabeil app
 // (PrayTimes.org by Hamid Zarrabi-Zadeh, as used by Adhan and Aladhan).
 import { store, getJSON } from './core.js';
+import { inZmalet, zmaletDay } from './zmalet.js';
 
 export const METHODS = [
   { id: 'algeria', name: 'وزارة الشؤون الدينية الجزائرية', fajr: 18, isha: 17, maghribMin: 3 },
@@ -148,12 +149,30 @@ export function fmtTime(date, tz, h24 = true) {
 }
 
 /** Today's and tomorrow's times for the saved place. */
+/** True when the place is inside the commune of Zmalet El Emir Abdelkader. */
+export const isZmalet = (place) => !!place && inZmalet(place.lat, place.lng);
+
+/**
+ * Today's and tomorrow's times for the saved place. Inside Zmalet El Emir
+ * Abdelkader the official local timetable is used (as in the app); elsewhere,
+ * or if the file has no row near the date, the times are calculated.
+ */
 export function timesForPlace(s = getSettings(), date = new Date()) {
   const [y, m, d] = ymdIn(s.place.tz, date);
-  const today = computeTimes(y, m, d, s.place.lat, s.place.lng, { method: s.method, hanafi: s.hanafi });
   const t2 = new Date(Date.UTC(y, m - 1, d) + 864e5);
-  const tomorrow = computeTimes(t2.getUTCFullYear(), t2.getUTCMonth() + 1, t2.getUTCDate(), s.place.lat, s.place.lng, { method: s.method, hanafi: s.hanafi });
-  return { today, tomorrow };
+  const [y2, m2, d2] = [t2.getUTCFullYear(), t2.getUTCMonth() + 1, t2.getUTCDate()];
+  if (isZmalet(s.place)) {
+    const today = zmaletDay(y, m, d);
+    const tomorrow = zmaletDay(y2, m2, d2);
+    if (today && tomorrow) return { today, tomorrow, source: 'zmalet' };
+    console.warn('Zmalet timetable: no row near', y, m, d, '- using calculation');
+  }
+  const opts = { method: s.method, hanafi: s.hanafi };
+  return {
+    today: computeTimes(y, m, d, s.place.lat, s.place.lng, opts),
+    tomorrow: computeTimes(y2, m2, d2, s.place.lat, s.place.lng, opts),
+    source: 'calc',
+  };
 }
 
 // ── online helpers (optional; the times above need no network)
