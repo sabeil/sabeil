@@ -3,8 +3,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>سبيل - محطتك الإيمانية</title>
-    <link rel="icon" type="image/png" href="sab.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="icon-32.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+    <link rel="apple-touch-icon" href="icon-180.png">
+    <meta name="theme-color" content="#0D5C40">
+    <meta name="description" content="سبيل - Sabeil: مواقيت الصلاة، القرآن الكريم، مكتبة الحديث، الأذكار، ومعرفة القارئ والتسميع على هاتفك.">
+    <title>سبيل - Sabeil | محطتك الإيمانية</title>
     <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800&display=swap" rel="stylesheet">
     <style>
         /* ==================== VARIABLES ==================== */
@@ -265,6 +269,26 @@
         [data-theme="dark"] .quote-text { color: var(--primary-gold); }
 
         /* ==================== FOOTER ==================== */
+
+        /* ==================== APP SECTION ==================== */
+        .app-section { margin: 0 auto 2.5rem; }
+        .app-hero { display: flex; flex-direction: column; align-items: center; gap: 1.2rem; text-align: center; }
+        .app-icon { width: 112px; height: 112px; border-radius: 26px; box-shadow: 0 10px 30px rgba(13,92,64,.35); }
+        .app-name { font-size: 1.8rem; font-weight: 800; color: var(--primary-deep-green); }
+        [data-theme="dark"] .app-name { color: var(--primary-gold); }
+        .app-tagline { color: var(--text-muted); max-width: 640px; }
+        .app-features { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; margin-top: 1.5rem; }
+        .app-feature { background: var(--glass-bg); border: 1px solid var(--glass-border); border-radius: var(--border-radius-md); padding: 1rem 1.1rem; text-align: right; }
+        .app-feature h3 { font-size: 1.05rem; color: var(--primary-deep-green); margin-bottom: .3rem; }
+        [data-theme="dark"] .app-feature h3 { color: var(--primary-gold); }
+        .app-feature p { font-size: .92rem; color: var(--text-muted); }
+        .app-downloads { display: flex; flex-wrap: wrap; gap: .8rem; justify-content: center; margin-top: 1.5rem; }
+        .app-dl { display: inline-flex; flex-direction: column; align-items: center; padding: .75rem 1.4rem; border-radius: 999px; background: #0D5C40; color: #fff; font-weight: 700; }
+        .app-dl small { font-weight: 400; opacity: .85; font-size: .78rem; }
+        .app-dl.alt { background: transparent; color: var(--primary-deep-green); border: 1.5px solid var(--primary-gold); }
+        [data-theme="dark"] .app-dl.alt { color: var(--primary-gold); }
+        .app-note { margin-top: .8rem; font-size: .85rem; color: var(--text-muted); }
+        .footer-link { color: var(--text-muted); font-size: .9rem; text-decoration: underline; }
         footer { background: var(--glass-bg); backdrop-filter: blur(12px); border-top: 1px solid var(--glass-border); padding: 2rem 0; text-align: center; margin-top: auto; }
         .footer-content { display: flex; flex-direction: column; gap: 1rem; align-items: center; }
         .footer-date { font-weight: 700; color: var(--primary-gold); }
@@ -357,10 +381,8 @@
 
             <div class="nav-actions">
                 <a 
-                    href="https://www.dropbox.com/scl/fi/fx7dhc3rqjfa7bl6qalts/sabeil.apk?rlkey=644styc3xw9by3d0bu5g0blm2&st=2s1v0i0v&dl=1" 
+                    href="index.html#app"
                     class="download-btn"
-                    target="_blank"
-                    rel="noopener noreferrer"
                     aria-label="تحميل التطبيق"
                 >
                     تحميل التطبيق ⬇️
@@ -445,6 +467,29 @@
 
     </main>
 
+    <section id="app" class="container app-section">
+        <div class="glass-card">
+            <div class="app-hero">
+                <img src="icon-512.png" alt="أيقونة تطبيق سبيل" class="app-icon" width="112" height="112">
+                <h2 class="app-name">تطبيق سبيل - Sabeil</h2>
+                <p class="app-tagline">رفيقك اليومي للصلاة والقرآن والحديث، يعمل في أي مدينة، ومعظم ميزاته تعمل دون إنترنت.</p>
+            </div>
+            <div class="app-features">
+                <div class="app-feature"><h3>🕌 مواقيت الصلاة</h3><p>مواقيت مدينتك تلقائيًا مع عدّاد الأذان والإقامة، وتضبط وقت الإقامة حسب مسجدك.</p></div>
+                <div class="app-feature"><h3>📖 القرآن الكريم</h3><p>مصحف ورش وحفص، والاستماع للتلاوة، ومشاركة الآيات صورًا.</p></div>
+                <div class="app-feature"><h3>📚 مكتبة الحديث</h3><p>الكتب الستة وغيرها مع البحث بالكلمة أو بوصف المعنى، والدرجة، والمفضلة، وحديث اليوم.</p></div>
+                <div class="app-feature"><h3>🎙️ من هو القارئ؟</h3><p>يتعرّف على القارئ والسورة من تسجيل صوتي، على هاتفك دون إرسال الصوت.</p></div>
+                <div class="app-feature"><h3>✅ التسميع</h3><p>اتلُ من حفظك ويُريك التطبيق مواضع الخطأ.</p></div>
+                <div class="app-feature"><h3>🤲 الأذكار والمسبحة</h3><p>أذكار الصباح والمساء بالصوت، والمسبحة، والقبلة، والتقويم الهجري.</p></div>
+            </div>
+            <div class="app-downloads">
+                <a class="app-dl" href="https://github.com/sabeil/sabeil/releases/download/v1.0.0/Sabeil-1.0.0-arm64-v8a.apk">تحميل التطبيق (APK)<small>لمعظم الهواتف الحديثة</small></a>
+                <a class="app-dl alt" href="https://github.com/sabeil/sabeil/releases/download/v1.0.0/Sabeil-1.0.0-armeabi-v7a.apk">نسخة للهواتف القديمة<small>armeabi-v7a</small></a>
+            </div>
+            <p class="app-note">الإصدار 1.0.0 · قريبًا على Google Play · <a href="privacy.html" class="footer-link">سياسة الخصوصية</a></p>
+        </div>
+    </section>
+
     <footer>
         <div class="container footer-content">
             <div class="footer-date" id="hijriDate"></div>
@@ -462,12 +507,16 @@
                 <a href="https://t.me/Ilyas_attabi" target="_blank" aria-label="Telegram">
                     <img src="https://cdn-icons-png.flaticon.com/512/2111/2111646.png" alt="Telegram" class="social-icon">
                 </a>
-                <a href="mailto:attabiilyas06@gmail.com" aria-label="Email">
+                <a href="https://wa.me/213657751756" target="_blank" rel="noopener" aria-label="WhatsApp">
+                    <img src="https://cdn-icons-png.flaticon.com/512/733/733585.png" alt="WhatsApp" class="social-icon">
+                </a>
+                <a href="mailto:attabiilyes03@gmail.com" aria-label="Email">
                     <img src="https://cdn-icons-png.flaticon.com/512/732/732200.png" alt="Email" class="social-icon">
                 </a>
             </div>
 
             <div class="footer-date" id="gregDate"></div>
+            <a href="privacy.html" class="footer-link">سياسة الخصوصية</a>
         </div>
     </footer>
 
