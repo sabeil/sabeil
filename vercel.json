@@ -54,7 +54,16 @@
       ]
     },
     {
-      "source": "/assets/(.*)",
+      "source": "/assets/(js|css|data)/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-cache"
+        }
+      ]
+    },
+    {
+      "source": "/assets/(img|books)/(.*)",
       "headers": [
         {
           "key": "Cache-Control",

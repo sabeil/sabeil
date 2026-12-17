@@ -9,6 +9,7 @@ import {
 } from './prayer.js';
 import { todayParts, nextEvent as nextOccasion } from './hijri.js';
 import { dailyHadith, gradeOf } from './hadith-data.js';
+import { applyPalette, savePhase, themePicker, ramadanAuto, activeTheme, chosenTheme } from './themes.js';
 
 const OBLIGATORY = ['fajr', 'dhuhr', 'asr', 'maghrib', 'isha'];
 const AR = Object.fromEntries(PRAYERS.map((p) => [p.k, p.ar]));
@@ -35,6 +36,7 @@ const fmtT = (date) => D(fmtTime(date, S.place.tz, S.h24).replace(/\s?AM$/i, ' �
 
 function applyLook() {
   const root = document.documentElement;
+  applyPalette();
   root.classList.toggle('calm', !!P.calm);
   root.style.setProperty('--scale', String(P.scale || 1));
 }
@@ -66,6 +68,13 @@ function setBackground(phase) {
   const img = new Image(); // wait for the photo so the fade does not show an empty layer
   img.onload = img.onerror = () => requestAnimationFrame(show);
   img.src = `assets/img/bg${fixed.img}.jpg`;
+}
+
+/** When the current part of the day ends (the next prayer time). */
+function phaseEnd(now) {
+  const t = T.today;
+  const marks = [t.fajr, t.sunrise, new Date(t.sunrise.getTime() + 90 * MIN), t.asr, t.maghrib, t.isha].filter((d) => d > now);
+  return marks[0] || T.tomorrow.fajr;
 }
 
 function phaseAt(now) {
@@ -452,7 +461,10 @@ function tick() {
       ramadan.textContent = iftar ? `على الإفطار (المغرب) ${spokenDur(iftar - now)}` : `على الإمساك (الفجر) ${spokenDur(imsak - now)}`;
     }
     const phase = phaseAt(now);
-    if (phase !== lastPhase) { lastPhase = phase; setBackground(phase); }
+    if (phase !== lastPhase) {
+      lastPhase = phase; setBackground(phase);
+      savePhase(phase, phaseEnd(now)); applyPalette(); // theme «حسب وقت الصلاة»
+    }
   }
 
   // a prayer has just come in: tell screen readers once
@@ -678,6 +690,11 @@ function openSettings() {
           save('notifyBefore', Number(v)); toast('سيصلك التنبيه ما دامت الصفحة مفتوحة');
         }) : null,
       'Notification' in window ? notifyNote : null),
+    h('section', { class: 'set-group' }, h('h3', {}, 'ثيم الموقع'),
+      h('p', { class: 'muted small' }, 'نفس ثيمات تطبيق سبيل. يُطبَّق الثيم على كل الصفحات.'),
+      themePicker(() => toast('تم تغيير الثيم')),
+      toggle('ثيم رمضان تلقائيًا', ramadanAuto(), (v) => { store.set('ramadanTheme', v); applyPalette(); }, 'يتحوّل الموقع إلى ثيم رمضان طوال الشهر ثم يعود إلى ثيمك'),
+      activeTheme() === 'ramadan' && chosenTheme() !== 'ramadan' ? h('p', { class: 'small theme-note' }, 'رمضان مبارك: ثيم رمضان مفعَّل الآن') : null),
     h('section', { class: 'set-group' }, h('h3', {}, 'المظهر'),
       sel('الخلفية', P.bg, [['auto', 'تلقائية حسب وقت الصلاة'], ['1', 'مسجد الأمير عبد القادر'], ['2', 'الكعبة عند الغروب'], ['3', 'الحرم من خلف القوس'], ['4', 'صحن المسجد ليلًا']], (v) => save('bgMode', v)),
       sel('الصفحات الداخلية', store.get('theme', 'paper'), [['paper', 'فاتح (ورقي)'], ['night', 'داكن (ليلي)']], (v) => save('theme', v)),

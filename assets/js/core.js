@@ -2,6 +2,8 @@
 // Security rule for the whole site: text from the network is only ever put
 // in the page with textContent (never innerHTML), see h() below.
 
+import { applyPalette, forcedMode } from './themes.js';
+
 export const APP = {
   name: 'سبيل - Sabeil',
   version: '1.0.0',
@@ -216,7 +218,10 @@ export function topNav({ tools = [], onSettings = null } = {}) {
   const settingsBtn = onSettings
     ? h('button', { class: 'nav-icon', 'aria-label': 'الإعدادات', title: 'الإعدادات', onclick: onSettings }, oicon('settings'))
     : h('a', { class: 'nav-icon', href: 'index.html#settings', 'aria-label': 'الإعدادات', title: 'الإعدادات' }, oicon('settings'));
-  const themeBtn = h('button', { class: 'nav-icon', 'aria-label': 'الوضع الليلي أو النهاري للصفحات الداخلية', title: 'الوضع الليلي / النهاري', onclick: () => { toggleTheme(); toast(store.get('theme', 'paper') === 'night' ? 'الوضع الليلي' : 'الوضع النهاري'); } }, oicon('moon'));
+  const themeBtn = h('button', { class: 'nav-icon', 'aria-label': 'الوضع الليلي أو النهاري للصفحات الداخلية', title: 'الوضع الليلي / النهاري', onclick: () => {
+    if (!toggleTheme()) { toast(forcedMode() === 'night' ? 'هذا الثيم ليلي فقط، غيّره من الإعدادات' : 'هذا الثيم نهاري فقط، غيّره من الإعدادات'); return; }
+    toast(store.get('theme', 'paper') === 'night' ? 'الوضع الليلي' : 'الوضع النهاري');
+  } }, oicon('moon'));
 
   const bar = h('header', { class: 'topnav no-print' },
     h('a', { class: 'skip', href: '#main' }, 'تخطَّ إلى المحتوى'),
@@ -309,14 +314,17 @@ export function failed(el, text, retry) {
 }
 
 // ── theme for inner pages (paper by day / night), remembered on this device
+// The chosen theme (themes.js) can fix the mode: «الحرم» is day only, «الليل الهادئ»,
+// «رمضان» and «التباين العالي» are night only, «حسب وقت الصلاة» follows the time of day.
 export function applyTheme() {
-  const t = store.get('theme', 'paper');
-  if (t === 'night') document.documentElement.setAttribute('data-theme', 'night');
-  else document.documentElement.removeAttribute('data-theme');
+  applyPalette();
 }
+/** Switches day / night; returns false when the theme allows only one mode. */
 export function toggleTheme() {
+  if (forcedMode()) return false;
   store.set('theme', store.get('theme', 'paper') === 'night' ? 'paper' : 'night');
   applyTheme();
+  return true;
 }
 
 /** Inner-page frame: top navigation, a title row with the page's actions, footer. */
