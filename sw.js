@@ -1,11 +1,11 @@
 // Service worker: the site's own files are kept for offline use.
 // Data from other sites (Quran, hadith, articles) is cached by the pages
 // themselves in "sabeil-data-v1"; this worker never touches cross-site requests.
-const VERSION = 'sabeil-site-v2';
+const VERSION = 'sabeil-site-v3';
 const SHELL = [
   './', 'index.html', 'quran.html', 'hadith.html', 'adhkar.html', 'masbaha.html', 'calendar.html', 'duas.html',
   'prophets.html', 'sahaba.html', 'seerah.html', 'read.html', 'contact.html', 'privacy.html', 'sources.html', '404.html',
-  'assets/css/sabeil.css', 'assets/js/core.js', 'assets/js/prayer.js', 'assets/js/home.js', 'assets/js/hadith-data.js', 'assets/js/hadith.js', 'assets/js/hijri.js',
+  'assets/css/sabeil.css', 'assets/js/core.js', 'assets/js/prayer.js', 'assets/js/home.js', 'assets/js/hadith-data.js', 'assets/js/hadith.js', 'assets/js/hijri.js', 'assets/js/zmalet.js',
   'assets/js/quran.js', 'assets/js/adhkar.js', 'assets/js/masbaha.js', 'assets/js/calendar.js', 'assets/js/duas.js',
   'assets/js/stories.js', 'assets/js/stories-data.js', 'assets/js/contact.js', 'assets/js/static.js',
   'assets/data/adhkar.json', 'assets/data/hadith-sections.json',
