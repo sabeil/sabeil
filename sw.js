@@ -1,7 +1,7 @@
 // Service worker: the site's own files are kept for offline use.
 // Data from other sites (Quran, hadith, articles) is cached by the pages
 // themselves in "sabeil-data-v1"; this worker never touches cross-site requests.
-const VERSION = 'sabeil-site-v5';
+const VERSION = 'sabeil-site-v6';
 const SHELL = [
   './', 'index.html', 'quran.html', 'hadith.html', 'adhkar.html', 'masbaha.html', 'calendar.html', 'duas.html',
   'prophets.html', 'sahaba.html', 'seerah.html', 'read.html', 'contact.html', 'privacy.html', 'sources.html', '404.html',
